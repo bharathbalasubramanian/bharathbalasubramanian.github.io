@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" width="180" height="100">
+  <g fill="#001489">
+    <!-- L -->
+    <polygon points="4,4 28,4 28,64 4,76"/>
+    <rect x="4" y="76" width="58" height="20"/>
+    <!-- T -->
+    <rect x="56" y="4" width="66" height="20"/>
+    <polygon points="78,36 102,24 102,96 78,96"/>
+    <!-- I -->
+    <polygon points="146,16 172,4 172,96 146,96"/>
+  </g>
+</svg>
