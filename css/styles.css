@@ -374,41 +374,42 @@ img { display: block; max-width: 100%; }
   font-weight: 600;
 }
 
-/* Portrait Cutout */
+/* Portrait Card */
 .hero-visual {
-  position: relative;
-  align-self: end;
-  isolation: isolate;
+  width: 100%;
+  max-width: 390px;
+  justify-self: center;
 }
 
-.hero-visual::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  bottom: 8%;
-  width: 112%;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--accent) 16%, transparent), color-mix(in srgb, var(--accent) 9%, transparent) 58%, color-mix(in srgb, var(--warm) 5%, transparent) 100%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent);
+.portrait-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 28px 60px -24px rgba(15, 23, 28, 0.18);
 }
 
-.hero-visual picture { display: block; }
+.portrait-img-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-tinted);
+}
 
-.hero-cutout {
-  display: block;
+.portrait-img {
   width: 100%;
   height: auto;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.35) 4%, #000 15%, #000 85%, rgba(0, 0, 0, 0.35) 96%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.35) 4%, #000 15%, #000 85%, rgba(0, 0, 0, 0.35) 96%, transparent 100%);
+  aspect-ratio: 4 / 4.7;
+  object-fit: cover;
+  object-position: center 80%;
+  filter: contrast(1.08) saturate(1.04);
 }
 
-[data-theme="dark"] .hero-visual::before {
-  background:
-    radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--accent) 14%, transparent), color-mix(in srgb, var(--accent) 6%, transparent) 58%, color-mix(in srgb, var(--warm) 4%, transparent) 100%);
+.portrait-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.08rem;
+  color: var(--text);
+  padding: 14px 6px 4px;
 }
 
 /* Brand Strip */
@@ -1953,9 +1954,8 @@ img { display: block; max-width: 100%; }
   .hero-grid { gap: 8px; }
   .hero-copy { padding-bottom: 24px; }
   .hero-visual {
-    width: 100%;
     max-width: 380px;
-    margin-inline: auto;
+    margin-bottom: 32px;
   }
 
   .bento-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1986,7 +1986,7 @@ img { display: block; max-width: 100%; }
     font-size: 0.78rem;
     line-height: 1.3;
   }
-  .hero-visual { max-width: 245px; }
+  .hero-visual { max-width: 320px; }
 
   .bento-grid,
   .flow-grid,
