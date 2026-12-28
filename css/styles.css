@@ -346,37 +346,42 @@ img { display: block; max-width: 100%; }
 
 /* Portrait Card */
 .portrait-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 14px;
-  box-shadow: 0 28px 60px -24px rgba(15, 23, 28, 0.18);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
 }
 
 .portrait-img-wrap {
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--bg-tinted);
+  background: none;
 }
 
 .portrait-img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3.6;
+  aspect-ratio: 4 / 4.4;
   object-fit: cover;
   object-position: center 66%;
+  border-radius: 200px 200px 22px 22px;
+  box-shadow:
+    0 24px 48px -18px rgba(15, 76, 92, 0.18),
+    0 0 0 1px color-mix(in srgb, var(--accent) 14%, transparent);
   filter: contrast(1.08) saturate(1.04);
 }
 
 .portrait-footer {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
-  padding: 14px 6px 4px;
+  padding: 18px 4px 0;
+  text-align: center;
 }
 
 .portrait-creds {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
 }
 
@@ -399,7 +404,7 @@ img { display: block; max-width: 100%; }
 }
 
 .follower-chip {
-  align-self: flex-start;
+  align-self: center;
   width: fit-content;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -1981,8 +1986,9 @@ img { display: block; max-width: 100%; }
   }
   .portrait-img {
     height: auto;
-    aspect-ratio: 1 / 1;
-    object-position: center 20%;
+    aspect-ratio: 4 / 4.6;
+    object-position: center 40%;
+    border-radius: 160px 160px 20px 20px;
   }
 
   .bento-grid,
