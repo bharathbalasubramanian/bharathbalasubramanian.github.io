@@ -13,19 +13,19 @@
   --text-secondary: #3f4850;
   --text-muted: #5e5f5a;
 
-  --accent: #14202b;
-  --accent-hover: #213344;
-  --accent-soft: rgba(20, 32, 43, 0.07);
+  --accent: #0f4c5c;
+  --accent-hover: #0a3743;
+  --accent-soft: rgba(15, 76, 92, 0.08);
   --brass: #8a6d3b;
   --brass-text: #7a5f32;
   --brass-soft: rgba(138, 109, 59, 0.1);
   --warm: var(--brass-text);
 
-  --dark-bg: #14202b;
-  --dark-surface: #1c2b39;
-  --dark-border: #2c3e50;
+  --dark-bg: #0f4c5c;
+  --dark-surface: #145a6c;
+  --dark-border: rgba(255, 255, 255, 0.16);
   --dark-text: #f3f0e8;
-  --dark-muted: #a6b0ba;
+  --dark-muted: rgba(243, 240, 232, 0.78);
   --dark-accent: #c9ab6e;
   --dark-warm: #c9ab6e;
 
@@ -57,9 +57,9 @@
   --brass-soft: rgba(201, 171, 110, 0.13);
   --warm: #c9ab6e;
 
-  --dark-bg: #080c12;
-  --dark-surface: #111824;
-  --dark-border: #222d3c;
+  --dark-bg: #0d3a45;
+  --dark-surface: #124856;
+  --dark-border: rgba(255, 255, 255, 0.15);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -221,13 +221,15 @@ img { display: block; max-width: 100%; }
 .btn-header {
   padding: 8px 16px;
   border-radius: 9px;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--accent);
+  color: #fff;
   font-size: 0.84rem;
   font-weight: 600;
   white-space: nowrap;
+  transition: background-color 0.2s ease;
 }
-.btn-header:hover { opacity: 0.86; }
+[data-theme="dark"] .btn-header { color: #0c1119; }
+.btn-header:hover { background: var(--accent-hover); }
 
 .mobile-menu-btn { display: none; }
 .mobile-menu-btn .icon-close { display: none; }
@@ -2211,14 +2213,14 @@ img { display: block; max-width: 100%; }
 
 :root {
   --bg-sand: #efe9df;
-  --teal-band: #14202b;
-  --teal-band-deep: #0d1620;
+  --teal-band: #0f4c5c;
+  --teal-band-deep: #0a3540;
 }
 
 [data-theme="dark"] {
   --bg-sand: #121a26;
-  --teal-band: #111b28;
-  --teal-band-deep: #0a1019;
+  --teal-band: #0d3a45;
+  --teal-band-deep: #082a33;
 }
 
 main > section {
@@ -2312,6 +2314,93 @@ main > section.section.section-dots::before {
 
 .section-teal .flow-step p { color: rgba(243, 240, 232, 0.76); }
 .section-teal .step-header svg { color: #c9ab6e; }
+
+/* Endorsements / Testimonials on deep teal band */
+.section-teal .quote-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 12px 28px -16px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.section-teal .quote-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(201, 171, 110, 0.5);
+  transform: translateY(-2px);
+}
+
+.section-teal .quote-card p {
+  color: #f3f0e8;
+}
+
+.section-teal .quote-card footer {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.section-teal .quote-card footer strong {
+  color: #f3f0e8;
+}
+
+.section-teal .quote-card footer span {
+  color: rgba(243, 240, 232, 0.78);
+}
+
+.section-teal .quote-card footer .quote-date,
+.section-teal .drawer-quote footer .quote-date {
+  color: #d8be88;
+}
+
+.section-teal .quote-link:hover {
+  color: #f3f0e8;
+}
+
+.section-teal .drawer {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(4px);
+}
+
+.section-teal .drawer summary {
+  color: #f3f0e8;
+}
+
+.section-teal .drawer summary:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.section-teal .drawer summary:focus-visible {
+  box-shadow: 0 0 0 2px #d8be88;
+}
+
+.section-teal .drawer-plus {
+  color: #d8be88;
+}
+
+.section-teal .drawer-grid {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.section-teal .drawer-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.section-teal .drawer-quote p {
+  color: #f3f0e8;
+}
+
+.section-teal .drawer-quote footer {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.section-teal .drawer-quote footer strong {
+  color: #f3f0e8;
+}
+
+.section-teal .drawer-quote footer span {
+  color: rgba(243, 240, 232, 0.78);
+}
 
 /* Brass accent rule + oversized watermark number */
 .section-index {
