@@ -64,16 +64,55 @@
     sections.forEach((s) => obs.observe(s));
   }
 
+  // Independent engagements drawer
+  const engagementsToggle = document.getElementById("engagementsToggle");
+  const engagementsDrawer = document.getElementById("engagementsDrawer");
+  if (engagementsToggle && engagementsDrawer) {
+    const label = engagementsToggle.querySelector(".career-more-label");
+    engagementsDrawer.addEventListener("toggle", () => {
+      const open = engagementsDrawer.open;
+      engagementsToggle.setAttribute("aria-expanded", String(open));
+      if (label) label.textContent = open ? "Hide" : "View all 5";
+    });
+    engagementsToggle.addEventListener("click", () => {
+      engagementsDrawer.open = !engagementsDrawer.open;
+      if (engagementsDrawer.open) engagementsDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
+
+  // Career carousel dots (mobile)
+  const careerTrack = document.querySelector(".career-timeline");
+  const careerDots = document.querySelector(".career-dots");
+  if (careerTrack && careerDots) {
+    const cards = [...careerTrack.querySelectorAll(".career-row")];
+    const dots = cards.map(() => careerDots.appendChild(document.createElement("span")));
+    const sync = () => {
+      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+      const atEnd = careerTrack.scrollLeft + careerTrack.clientWidth >= careerTrack.scrollWidth - 4;
+      const i = atEnd ? cards.length - 1 : Math.min(cards.length - 1, Math.round(careerTrack.scrollLeft / step));
+      dots.forEach((d, n) => d.classList.toggle("is-active", n === i));
+    };
+    careerTrack.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
+
   // Copy email
   document.querySelectorAll("#copyEmailBtn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const email = btn.getAttribute("data-email") || "bharath.b93@gmail.com";
-      const label = btn.querySelector("span") || btn;
-      const original = label.textContent;
+      const showCopied = () => {
+        btn.classList.add("is-copied");
+        btn.setAttribute("title", "Copied!");
+        btn.setAttribute("aria-label", "Email copied");
+        setTimeout(() => {
+          btn.classList.remove("is-copied");
+          btn.setAttribute("title", "Copy email");
+          btn.setAttribute("aria-label", "Copy email");
+        }, 2000);
+      };
       try {
         await navigator.clipboard.writeText(email);
-        label.textContent = "Copied!";
-        setTimeout(() => { label.textContent = original; }, 2000);
+        showCopied();
       } catch {
         const ta = document.createElement("textarea");
         ta.value = email;
@@ -83,8 +122,7 @@
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        label.textContent = "Copied!";
-        setTimeout(() => { label.textContent = original; }, 2000);
+        showCopied();
       }
     });
   });
