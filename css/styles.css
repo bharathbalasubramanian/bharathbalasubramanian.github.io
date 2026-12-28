@@ -276,14 +276,14 @@ img { display: block; max-width: 100%; }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 40px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 56px;
   align-items: center;
 }
 
-.hero-copy { padding: 16px 0 56px; }
+.hero-copy { padding: 0; }
 
-.hero .industry-strip { margin-top: 0; }
+.hero .industry-strip { margin-top: 40px; }
 
 .role-badge {
   display: inline-flex;
@@ -351,19 +351,21 @@ img { display: block; max-width: 100%; }
 /* Portrait Card */
 .hero-visual {
   width: 100%;
-  max-width: 440px;
-  justify-self: center;
+  max-width: 380px;
+  justify-self: end;
 }
 
 .portrait-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
+  padding: 14px;
   overflow: hidden;
   box-shadow: 0 28px 60px -24px rgba(15, 23, 28, 0.18);
 }
 
 .portrait-img-wrap {
+  border-radius: 12px;
   overflow: hidden;
   background: var(--bg-tinted);
 }
@@ -374,21 +376,21 @@ img { display: block; max-width: 100%; }
   height: auto;
   aspect-ratio: 9 / 10;
   object-fit: cover;
-  object-position: center 68%;
+  object-position: center 15%;
   filter: contrast(1.08) saturate(1.04);
 }
 
 .portrait-footer {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 18px 20px;
+  gap: 10px;
+  padding: 14px 4px 4px;
 }
 
 .portrait-name {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.12rem;
   line-height: 1.2;
   color: var(--text);
 }
@@ -396,21 +398,22 @@ img { display: block; max-width: 100%; }
 .portrait-creds {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .portrait-creds span {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 500;
-  padding: 5px 12px;
-  border-radius: 999px;
+  padding: 4px 10px;
+  border-radius: 6px;
   background: var(--bg-tinted);
   border: 1px solid var(--border);
   color: var(--text-secondary);
 }
 
 .portrait-creds .follower-chip {
+  border-radius: 999px;
   border-color: transparent;
   color: var(--text);
   font-weight: 600;
@@ -1955,11 +1958,12 @@ img { display: block; max-width: 100%; }
 
   .article-grid { grid-template-columns: 1fr; }
 
-  .hero-grid { gap: 8px; }
-  .hero-copy { padding-bottom: 24px; }
+  .hero-grid { gap: 24px; }
+  .hero-copy { padding-bottom: 0; }
   .hero-visual {
-    max-width: 440px;
-    margin-bottom: 32px;
+    justify-self: center;
+    max-width: 380px;
+    margin-bottom: 16px;
   }
 
   .bento-grid { grid-template-columns: repeat(2, 1fr); }
