@@ -96,26 +96,32 @@
     sync();
   }
 
-  // Copy email
-  document.querySelectorAll("#copyEmailBtn").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const email = btn.getAttribute("data-email") || "bharath.b93@gmail.com";
+  // Copy contact details
+  document.querySelectorAll(".contact-copy-btn[data-copy]").forEach((btn) => {
+    const defaultTitle = btn.getAttribute("title") || "";
+    const defaultLabel = btn.getAttribute("aria-label") || "";
+    let resetTimer;
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const value = btn.dataset.copy;
       const showCopied = () => {
         btn.classList.add("is-copied");
         btn.setAttribute("title", "Copied!");
-        btn.setAttribute("aria-label", "Email copied");
-        setTimeout(() => {
+        btn.setAttribute("aria-label", "Copied!");
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
           btn.classList.remove("is-copied");
-          btn.setAttribute("title", "Copy email");
-          btn.setAttribute("aria-label", "Copy email");
+          btn.setAttribute("title", defaultTitle);
+          btn.setAttribute("aria-label", defaultLabel);
         }, 2000);
       };
       try {
-        await navigator.clipboard.writeText(email);
+        await navigator.clipboard.writeText(value);
         showCopied();
       } catch {
         const ta = document.createElement("textarea");
-        ta.value = email;
+        ta.value = value;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
