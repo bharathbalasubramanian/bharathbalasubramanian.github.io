@@ -154,18 +154,34 @@ img { display: block; max-width: 100%; }
   white-space: nowrap;
 }
 
-.brand-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: var(--accent);
+.brand-mark {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.brand-tagline {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--text-muted);
 }
 
 .nav-desktop {
@@ -2018,7 +2034,12 @@ img { display: block; max-width: 100%; }
   .nav-desktop,
   .btn-header { display: none; }
   .mobile-menu-btn { display: grid; }
-  .brand-name { font-size: 1.32rem; }
+  .header-inner { gap: 12px; }
+  .header-actions { gap: 6px; }
+  .brand { gap: 7px; }
+  .brand-mark { width: 21px; height: 21px; }
+  .brand-name { font-size: 1.02rem; }
+  .brand-tagline { font-size: 0.54rem; letter-spacing: 0; }
 
   .industry-pills {
     display: grid;
