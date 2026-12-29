@@ -994,6 +994,7 @@ img { display: block; max-width: 100%; }
   --card-gap: 16px;
   --row-gap: 48px;
   --node-inset: 18px;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: 1fr;
@@ -1102,6 +1103,98 @@ img { display: block; max-width: 100%; }
 .career-row-engagements:hover {
   border-style: solid;
   border-color: var(--accent);
+}
+
+.career-anim-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.career-anim-glow,
+.career-anim-trail,
+.career-anim-comet {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.career-anim-glow {
+  stroke: var(--brass);
+  stroke-width: 6;
+  opacity: 0.5;
+}
+
+.career-anim-trail {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.career-anim-comet {
+  stroke: var(--brass);
+  stroke-width: 3.5;
+}
+
+.career-anim-halo {
+  fill: var(--brass);
+  opacity: 0.25;
+}
+
+.career-anim-arrow {
+  fill: var(--brass);
+  stroke: var(--surface);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .career-anim-glow { stroke: #e3c98f; opacity: 0.4; }
+[data-theme="dark"] .career-anim-comet { stroke: #f0dcae; }
+[data-theme="dark"] .career-anim-halo { fill: #e3c98f; opacity: 0.2; }
+[data-theme="dark"] .career-anim-arrow { fill: #f0dcae; }
+
+.career-timeline .career-row.is-lit::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 22%, transparent), 0 0 12px 1px color-mix(in srgb, var(--brass) 45%, transparent);
+}
+
+.career-row.is-passing { animation: careerCardPulse 1.2s ease-out; }
+.career-timeline .career-row.is-passing::before { animation: careerDotPing 0.9s ease-out; }
+
+.career-row.is-celebrate { animation: careerCardCelebrate 2.4s ease-in-out; }
+.career-timeline .career-row.is-celebrate::before { animation: careerDotPing 1.1s ease-out 3; }
+
+@keyframes careerCardPulse {
+  30% {
+    border-color: color-mix(in srgb, var(--brass) 55%, var(--border));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 12%, transparent), 0 14px 30px -22px color-mix(in srgb, var(--accent) 60%, transparent);
+  }
+}
+
+@keyframes careerCardCelebrate {
+  25%, 65% {
+    border-color: color-mix(in srgb, var(--brass) 60%, var(--border));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 14%, transparent), 0 18px 36px -22px color-mix(in srgb, var(--accent) 65%, transparent);
+  }
+}
+
+@keyframes careerDotPing {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brass) 60%, transparent), 0 0 0 0 transparent; }
+  60% { box-shadow: 0 0 0 11px transparent, 0 0 14px 2px color-mix(in srgb, var(--brass) 50%, transparent); }
+  100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brass) 22%, transparent), 0 0 12px 1px color-mix(in srgb, var(--brass) 45%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-anim-svg { display: none; }
+  .career-row.is-passing,
+  .career-row.is-celebrate,
+  .career-timeline .career-row.is-passing::before,
+  .career-timeline .career-row.is-celebrate::before { animation: none; }
 }
 
 .engagement-foot {
@@ -2140,6 +2233,7 @@ img { display: block; max-width: 100%; }
   .career-timeline .career-row:nth-child(4)::after,
   .career-timeline .career-row:nth-child(2n)::after { display: none; }
   .career-turn { display: none; }
+  .career-anim-svg { display: none; }
 }
 
 @media (max-width: 780px) {
