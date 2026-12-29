@@ -293,6 +293,26 @@
     document.addEventListener("visibilitychange", sync);
   }
 
+  // Iceberg reveal
+  const iceberg = document.querySelector(".what-visual");
+  if (
+    iceberg &&
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    iceberg.classList.add("ice-anim");
+    const iceObs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          iceberg.classList.add("is-revealed");
+          iceObs.disconnect();
+        }
+      },
+      { threshold: 0.45 }
+    );
+    iceObs.observe(iceberg);
+  }
+
   // Copy contact details
   document.querySelectorAll(".contact-copy-btn[data-copy]").forEach((btn) => {
     const defaultTitle = btn.getAttribute("title") || "";

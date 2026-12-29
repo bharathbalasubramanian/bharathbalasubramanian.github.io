@@ -337,11 +337,22 @@ img { display: block; max-width: 100%; }
 .hero-pills span {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  padding: 5px 12px;
+  padding: 4px 11px;
+  border: 1px solid transparent;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
   font-weight: 500;
+  transition: transform 0.2s var(--ease), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-pills span:hover,
+.hero-pills span:focus-visible {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .hero-actions {
@@ -665,6 +676,40 @@ img { display: block; max-width: 100%; }
   width: 100%;
   height: auto;
   display: block;
+}
+
+/* Iceberg reveal: labels hide only once JS opts in with .ice-anim */
+.what-visual.ice-anim .ice-label {
+  opacity: 0;
+  transform: translateY(5px);
+}
+.what-visual.ice-anim.is-revealed .ice-label {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease, transform 0.6s var(--ease);
+}
+.what-visual.ice-anim.is-revealed .ice-above { transition-delay: 0.15s; }
+.what-visual.ice-anim.is-revealed .ice-below { transition-delay: calc(0.9s + var(--i, 0) * 0.32s); }
+.what-visual.ice-anim.is-revealed .ice-body { animation: ice-bob 3.2s ease-in-out 2; }
+.what-visual.ice-anim.is-revealed .ice-waterline { animation: ice-ripple 3.2s linear 2; }
+
+@keyframes ice-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2.5px); }
+}
+@keyframes ice-ripple {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -14; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .what-visual.ice-anim .ice-label {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .what-visual.ice-anim .ice-body,
+  .what-visual.ice-anim .ice-waterline { animation: none; }
 }
 
 @media (max-width: 900px) {
@@ -1976,6 +2021,32 @@ img { display: block; max-width: 100%; }
   background: var(--bg-tinted);
   border: 1px solid var(--border);
   color: var(--text);
+  transition: transform 0.2s var(--ease), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.beyond-chips span:hover,
+.beyond-chips span:focus-visible,
+.beyond-strip .beyond-chips span:hover,
+.beyond-strip .beyond-chips span:focus-visible {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--brass) 12%, var(--surface));
+  border-color: var(--brass);
+  color: var(--brass-text);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--brass) 16%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pills span,
+  .beyond-chips span { transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+  .hero-pills span:hover,
+  .hero-pills span:focus-visible,
+  .beyond-chips span:hover,
+  .beyond-chips span:focus-visible,
+  .beyond-strip .beyond-chips span:hover,
+  .beyond-strip .beyond-chips span:focus-visible {
+    transform: none;
+    box-shadow: none;
+  }
 }
 
 .lang-meta {

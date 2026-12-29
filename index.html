@@ -62,7 +62,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/styles.css?v=20261229f" />
+  <link rel="stylesheet" href="css/styles.css?v=20261229g" />
 </head>
 <body>
   <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
@@ -332,8 +332,9 @@
               <rect x="6" y="86" width="408" height="136" rx="10" fill="url(#waterGrad)"/>
 
               <!-- Waterline -->
-              <path d="M6 86 Q 56 81, 106 86 T 206 86 T 306 86 T 414 86" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65"/>
+              <path class="ice-waterline" d="M6 86 Q 56 81, 106 86 T 206 86 T 306 86 T 414 86" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.65"/>
 
+              <g class="ice-body">
               <!-- Sculpted Iceberg Tip (Above Surface: Technical Side) -->
               <polygon points="94,18 118,52 134,86 58,86 72,56" fill="var(--surface)" stroke="var(--warm)" stroke-width="1.7" stroke-linejoin="round"/>
               <!-- Faceted shadow on right slope of tip -->
@@ -346,21 +347,26 @@
               <polygon points="98,86 134,86 164,132 146,176 112,210 104,148" fill="#ffffff" opacity="0.14"/>
               <polygon points="58,86 98,86 104,148 74,206 44,166" fill="#000000" opacity="0.08"/>
               <path d="M58 86 L74 134 L104 148 L146 176" stroke="#ffffff" stroke-width="1" opacity="0.22"/>
+              </g>
 
               <!-- Connector + Labels: Above Surface -->
+              <g class="ice-label ice-above">
               <line x1="126" y1="54" x2="178" y2="54" stroke="var(--warm)" stroke-width="1.2"/>
               <circle cx="126" cy="54" r="2.8" fill="var(--warm)"/>
               <text x="188" y="45" fill="var(--warm)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.07em">TECHNICAL SIDE</text>
               <text x="188" y="62" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="11">Systems, Tools &amp; Go-Live</text>
+              </g>
 
               <!-- Connector + Labels: Below Surface -->
+              <g class="ice-label ice-below" style="--i:0">
               <line x1="158" y1="132" x2="178" y2="132" stroke="var(--accent)" stroke-width="1.2"/>
               <circle cx="158" cy="132" r="2.8" fill="var(--accent)"/>
               <text x="188" y="116" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" letter-spacing="0.07em">THE PEOPLE SIDE</text>
-              <text x="188" y="135" fill="var(--text)" font-family="Inter, sans-serif" font-size="11" font-weight="600">Mindset, Trust &amp; Readiness</text>
-              <text x="188" y="153" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="10.5">Leadership &amp; Sponsor Alignment</text>
-              <text x="188" y="170" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="10.5">Behaviours, Habits &amp; Culture</text>
-              <text x="188" y="196" fill="var(--accent)" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="12">Where transformation value is won.</text>
+              </g>
+              <text class="ice-label ice-below" style="--i:1" x="188" y="135" fill="var(--text)" font-family="Inter, sans-serif" font-size="11" font-weight="600">Mindset, Trust &amp; Readiness</text>
+              <text class="ice-label ice-below" style="--i:2" x="188" y="153" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="10.5">Leadership &amp; Sponsor Alignment</text>
+              <text class="ice-label ice-below" style="--i:3" x="188" y="170" fill="var(--text-secondary)" font-family="Inter, sans-serif" font-size="10.5">Behaviours, Habits &amp; Culture</text>
+              <text class="ice-label ice-below" style="--i:4" x="188" y="196" fill="var(--accent)" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="12">Where transformation value is won.</text>
             </svg>
           </figure>
         </div>
@@ -1299,6 +1305,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261229b"></script>
+  <script src="js/main.js?v=20261229c"></script>
 </body>
 </html>
