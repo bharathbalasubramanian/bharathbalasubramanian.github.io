@@ -690,8 +690,8 @@ img { display: block; max-width: 100%; }
 }
 .what-visual.ice-anim.is-revealed .ice-above { transition-delay: 0.15s; }
 .what-visual.ice-anim.is-revealed .ice-below { transition-delay: calc(0.9s + var(--i, 0) * 0.32s); }
-.what-visual.ice-anim.is-revealed .ice-body { animation: ice-bob 3.2s ease-in-out 2; }
-.what-visual.ice-anim.is-revealed .ice-waterline { animation: ice-ripple 3.2s linear 2; }
+.what-visual.ice-anim.is-revealed .ice-body { animation: ice-bob 3.2s ease-in-out infinite; }
+.what-visual.ice-anim.is-revealed .ice-waterline { animation: ice-ripple 3.2s linear infinite; }
 
 @keyframes ice-bob {
   0%, 100% { transform: translateY(0); }
