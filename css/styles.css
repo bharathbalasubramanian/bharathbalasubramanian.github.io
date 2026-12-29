@@ -178,10 +178,10 @@ img { display: block; max-width: 100%; }
 
 .brand-tagline {
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.2;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .nav-desktop {
@@ -308,29 +308,6 @@ img { display: block; max-width: 100%; }
 .hero-copy { padding: 0; }
 
 .hero .industry-strip { margin-top: 40px; }
-
-.role-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 22px;
-}
-
-.pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #16a34a;
-  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
-}
 
 .hero-headline {
   font-size: clamp(2rem, 3.1vw, 2.95rem);
