@@ -2419,6 +2419,74 @@ img { display: block; max-width: 100%; }
   }
 }
 
+/* Career sequence (tablet / mobile) */
+@media (max-width: 1040px) {
+  .career-timeline .career-row.is-trail::after {
+    background: linear-gradient(var(--brass), var(--brass)) right center / 100% 100% no-repeat, var(--border-strong);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--brass) 55%, transparent);
+    animation: careerRailFill 0.42s ease-in-out both;
+  }
+}
+
+@media (max-width: 780px) {
+  /* Extra room so dot and card glows are not clipped by the scroll container */
+  .career-timeline {
+    padding-top: calc(var(--rail-space) + 10px);
+    margin-top: -10px;
+    padding-bottom: 16px;
+    margin-bottom: -10px;
+  }
+
+  .career-dots { position: relative; }
+  .career-dots::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: var(--trail-from, 100%);
+    right: var(--trail-to, 0px);
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 2px;
+    background: var(--brass);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--brass) 50%, transparent);
+    opacity: 0;
+    transition: left 0.42s ease-in-out, opacity 0.3s ease;
+  }
+  .career-dots.is-running::before { opacity: 0.9; }
+  .career-dots span { position: relative; z-index: 1; }
+  .career-dots span.is-lit {
+    background: var(--brass);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brass) 22%, transparent), 0 0 8px color-mix(in srgb, var(--brass) 45%, transparent);
+  }
+  .career-dots span.is-active.is-lit { background: var(--accent); }
+}
+
+@media (max-width: 780px) and (prefers-reduced-motion: no-preference) {
+  .career-row.is-passing { animation: careerCardPulseCompact 1.6s ease-out; }
+  .career-row.is-celebrate { animation: careerCardCelebrateCompact 2.8s ease-in-out; }
+  .career-dots span.is-pinging { animation: careerDotPing 0.9s ease-out; }
+}
+
+@keyframes careerRailFill {
+  from { background-size: 0% 100%; }
+}
+
+@keyframes careerCardPulseCompact {
+  15%, 50% {
+    border-color: var(--brass);
+    background: color-mix(in srgb, var(--brass) 11%, var(--surface));
+    box-shadow: inset 0 0 0 1px var(--brass), 0 0 18px -2px color-mix(in srgb, var(--brass) 45%, transparent);
+  }
+}
+
+@keyframes careerCardCelebrateCompact {
+  12%, 72% {
+    border-color: var(--brass);
+    background: color-mix(in srgb, var(--brass) 13%, var(--surface));
+    box-shadow: inset 0 0 0 1px var(--brass), 0 0 22px -2px color-mix(in srgb, var(--brass) 50%, transparent);
+  }
+}
+
 /* ==========================================================================
    Editorial Section Rhythm
    ========================================================================== */

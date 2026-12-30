@@ -195,7 +195,7 @@
     };
 
     const clearLit = () => {
-      order.forEach((row) => row.classList.remove("is-lit", "is-passing", "is-celebrate"));
+      order.forEach((row) => row.classList.remove("is-lit", "is-passing", "is-celebrate", "is-trail"));
       lit = 0;
     };
 
@@ -257,17 +257,87 @@
       raf = requestAnimationFrame(tick);
     };
 
+    // Tablet / mobile: light the cards in sequence without moving the carousel
+    const dotEls = careerDots ? [...careerDots.children].reverse() : [];
+    const C_INTRO = 500, C_STEP = 760, C_FILL = 420, C_HOLD = 3200, C_GAP = 900;
+    let timers = [], dotLit = -1;
+
+    const updateTrail = () => {
+      if (!careerDots || !dotEls.length) return;
+      const centre = (el) => el.offsetLeft + el.offsetWidth / 2;
+      const to = careerDots.clientWidth - centre(dotEls[0]);
+      careerDots.style.setProperty("--trail-to", `${to}px`);
+      careerDots.style.setProperty("--trail-from", `${dotLit < 0 ? careerDots.clientWidth - to : centre(dotEls[dotLit])}px`);
+    };
+
+    const lightDot = (i) => {
+      const dot = dotEls[i];
+      if (!dot) return;
+      dot.classList.remove("is-pinging");
+      void dot.offsetWidth;
+      dot.classList.add("is-lit", "is-pinging");
+      dotLit = i;
+      updateTrail();
+    };
+
+    const compactClear = () => {
+      clearLit();
+      dotEls.forEach((d) => d.classList.remove("is-lit", "is-pinging"));
+      dotLit = -1;
+      if (careerDots) careerDots.classList.remove("is-running");
+      updateTrail();
+    };
+
+    const compactStop = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      compactClear();
+    };
+
+    const compactRun = () => {
+      compactClear();
+      if (careerDots) careerDots.classList.add("is-running");
+      const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+      const reach = (i) => { light(i); lit = i + 1; lightDot(i); };
+      at(C_INTRO, () => reach(0));
+      for (let i = 1; i < order.length; i++) {
+        const start = C_INTRO + i * C_STEP;
+        at(start, () => order[i].classList.add("is-trail"));
+        at(start + C_FILL, () => reach(i));
+      }
+      const end = C_INTRO + (order.length - 1) * C_STEP + C_FILL + C_HOLD;
+      at(end, compactClear);
+      at(end + C_GAP, () => { timers = []; compactRun(); });
+    };
+
+    const compactPlay = () => {
+      if (!timers.length) compactRun();
+    };
+
+    if (careerDots) {
+      careerTrack.addEventListener("scroll", updateTrail, { passive: true });
+      careerDots.addEventListener("transitionend", updateTrail);
+    }
+
+    let mode = "";
     const sync = () => {
-      if (desktopMq.matches && !motionMq.matches) {
-        if (!svg.isConnected) careerTrack.appendChild(svg);
-        measure();
-        if (inView && !document.hidden) play();
-        else stop();
-      } else {
+      const next = motionMq.matches ? "static" : desktopMq.matches ? "desktop" : "compact";
+      if (next !== mode) {
         stop();
-        clearLit();
+        compactStop();
         svg.remove();
         elapsed = 0;
+        mode = next;
+      }
+      const active = inView && !document.hidden;
+      if (mode === "desktop") {
+        if (!svg.isConnected) careerTrack.appendChild(svg);
+        measure();
+        if (active) play();
+        else stop();
+      } else if (mode === "compact") {
+        if (active) compactPlay();
+        else compactStop();
       }
     };
 
